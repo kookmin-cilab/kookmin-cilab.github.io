@@ -7,7 +7,7 @@ export {videos,video};
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const out=path.join(root,'dist');
 const styleVersions=Object.fromEntries(await Promise.all(['header-design','home-design','team-design','site-refresh','site-design'].map(async name=>[name,createHash('sha256').update(await fs.readFile(path.join(root,`assets/theme/${name}.css`))).digest('hex').slice(0,12)])));
-const scriptVersions=Object.fromEntries(await Promise.all(['header-stickiness'].map(async name=>[name,createHash('sha256').update(await fs.readFile(path.join(root,`assets/theme/${name}.js`))).digest('hex').slice(0,12)])));
+const scriptVersions=Object.fromEntries(await Promise.all(['header-stickiness','publications'].map(async name=>[name,createHash('sha256').update(await fs.readFile(path.join(root,`assets/theme/${name}.js`))).digest('hex').slice(0,12)])));
 export const data=JSON.parse(await fs.readFile(path.join(root,'data/site.json'),'utf8'));
 export const lab=JSON.parse(await fs.readFile(path.join(root,'data/lab.json'),'utf8'));
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,6 +33,7 @@ export function shell(key,body){
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | KMU_CILAB</title><meta name="description" content="${lab.name}, Kookmin University. Physical AI through multimodal perception, spatial intelligence, and embodied action."><meta name="theme-color" content="#0076b3"><link rel="icon" type="image/png" href="assets/brand/favicon-32x32.png">${css.map(c=>`<link rel="stylesheet" href="assets/theme/${c}.css${styleVersions[c]?'?v='+styleVersions[c]:''}">`).join('')}${key==='contact'?'<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">':''}<link rel="stylesheet" href="assets/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/theme/site-design.css?v=${styleVersions['site-design']}"></head><body class="${key==='index'?'home-brand cilab-header':'cilab-header'}" data-page="${key}"><a class="cilab-skip-link" href="#main">Skip to content</a>${header(key)}${body}${footer()}${scripts.map(s=>`<script src="assets/theme/${s}.js${scriptVersions[s]?'?v='+scriptVersions[s]:''}"></script>`).join('')}<script src="assets/site.js"></script>${key==='contact'?'<script src="assets/vendor/leaflet/leaflet.js"></script><script src="assets/contact-map.js"></script>':''}</body></html>`;
 }
 export const newsKo=[
+ '**SSRTrack** 논문이 **AAAI 2027**에 채택되었습니다.',
  '**ACCV 2026**에 논문 **1편**이 채택되었습니다.',
  '**ICCAS 2026**에 논문 **1편**이 채택되었습니다.',
  '**Scientific Reports**에 논문 **1편**이 게재되었습니다.',
@@ -56,7 +57,7 @@ export const newsKo=[
 function newsContent(description,n) {
   const destination=n.publicationFilters||n.paperId?publicationUrl(n.publicationFilters,n.paperId):n.projectId?`projects.html#${n.projectId}`:'';
   let html=md(description).replace(/<strong>(.*?)<\/strong>/g,(_,text)=>{
-    const venue=n.category==='Publication'&&/^(?:ACCV|ICCAS|IROS|ICRA|CVPR|ICCV|BMVC|IEEE|Scientific Reports|International Journal)\b/.test(text);
+    const venue=n.category==='Publication'&&/^(?:AAAI|ACCV|ICCAS|IROS|ICRA|CVPR|ICCV|BMVC|IEEE|Scientific Reports|International Journal)\b/.test(text);
     const project=n.category==='Project'&&/(?:Program grant|BRL|신진연구 사업|Vision-Language Navigation|3D Reconstruction|Brain Signal Based|비전-언어|3차원 재구성|뇌파 신호)/.test(text);
     const cls=venue?'news-inline-label news-inline-venue':project?'news-inline-label news-inline-project':'';
     if(destination)return `<a href="${esc(destination)}"${cls?` class="${cls}"`:''}>${text}</a>`;

@@ -75,6 +75,41 @@
   ],
   "publications": [
     {
+      "id": "paper-28",
+      "title": "SSRTrack: Single-Shot Referring Multi-Object Tracking",
+      "year": 2027,
+      "authors": "Seongwon Lee, Seok Ryu, Sangyun Lee",
+      "venue": "AAAI",
+      "venueFull": "AAAI Conference on Artificial Intelligence (AAAI) 2027",
+      "type": "Conference",
+      "image": "assets/images/publications/ssrtrack2027-fig1.webp",
+      "links": []
+    },
+    {
+      "id": "paper-29",
+      "title": "PRC4D: Physical Relation-Constrained Persistent 4D Reconstruction",
+      "year": 2026,
+      "authors": "Junho Kim, Hyunyoung Choi, Jiseok Kim, Seongwon Lee*",
+      "coFirstAuthors": ["Junho Kim", "Hyunyoung Choi"],
+      "venue": "arXiv",
+      "venueFull": "arXiv:2611.32396",
+      "type": "Preprint",
+      "image": "assets/images/publications/prc4d2026-fig1.webp",
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2611.32396"}]
+    },
+    {
+      "id": "paper-30",
+      "title": "FreeView: Robust 3D Reconstruction from Uncurated Views",
+      "year": 2026,
+      "authors": "Junho Kim, Hyunyoung Choi, Seongwon Lee*",
+      "coFirstAuthors": ["Junho Kim", "Hyunyoung Choi"],
+      "venue": "arXiv",
+      "venueFull": "arXiv:2610.33656",
+      "type": "Preprint",
+      "image": "assets/images/publications/freeview2026-fig1.webp",
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2610.33656"}]
+    },
+    {
       "id": "paper-26",
       "title": "Beyond Single Sentences: Composed Image Retrieval with Long-Form Modification Texts",
       "year": 2026,
@@ -665,6 +700,13 @@
   "news": [
     {
       "year": 2026,
+      "month": 12,
+      "category": "Publication",
+      "description": "**SSRTrack** has been accepted to **AAAI 2027**.",
+      "paperId": "paper-28"
+    },
+    {
+      "year": 2026,
       "month": 10,
       "category": "Publication",
       "description": "**One paper** has been accepted to **ACCV 2026**.",
@@ -1140,6 +1182,13 @@
   ],
   "courses": [
     {
+      "year": 2026,
+      "semester": "Winter",
+      "title": "Computer Vision",
+      "title_ko": "컴퓨터비전",
+      "level": "undergraduate"
+    },
+    {
       "year": 2024,
       "semester": "Fall",
       "title": "C Programming Lab",
@@ -1322,6 +1371,12 @@
       "title": "From Pixels to Actions: How Robots Learn the World",
       "place": "Korea Electronics Technology Institute (KETI)",
       "url": ""
+    },
+    {
+      "date": "Nov 2026",
+      "title": "3D Vision: 기초 원리와 최신 3D 재구성 기술",
+      "place": "2026 대한임베디드공학회 추계학술대회",
+      "url": "https://drive.google.com/file/d/1Fr_uRjsosKdJBTWOavXSkwjAC8e7MJIx/view?usp=drive_link"
     }
   ]
 }

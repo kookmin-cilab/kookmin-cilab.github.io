@@ -2,7 +2,7 @@ import {data,esc,ext,image,yearValues,publicationUrl,memberUrl} from './componen
 
 const {publications}=data;
 const venueKey=p=>p.venue.toLowerCase().replace(/[^a-z0-9]+/g,'-')+(p.type==='Workshop'?'-ws':'');
-const conferenceVenues=[['cvpr','CVPR'],['iccv','ICCV'],['icra','ICRA'],['iros','IROS'],['accv','ACCV'],['bmvc','BMVC']];
+const conferenceVenues=[['cvpr','CVPR'],['iccv','ICCV'],['aaai','AAAI'],['icra','ICRA'],['iros','IROS'],['accv','ACCV'],['bmvc','BMVC']];
 const journalVenues=[['tpami','TPAMI'],['tiv','TIV'],['scientific-reports','Scientific Reports'],['ijcas','IJCAS'],['ieee-access','IEEE ACCESS']];
 const selectedVenues=new Set([...conferenceVenues,...journalVenues].map(([key])=>key));
 const button=(group,value,label,count)=>`<button type="button" data-filter-group="${group}" data-filter-value="${esc(value)}">${label}${count!==undefined?` <b>${count}</b>`:''}</button>`;
@@ -15,7 +15,7 @@ export function authors(p) {
   const shared=new Set((p.coFirstAuthors||[]).filter(name=>plainNames.includes(name)));
   return names.map((name,i)=>{
     const plain=plainNames[i];
-    const member=data.team.find(m=>m.name===plain);
+    const member=data.team.find(m=>m.name.toLowerCase()===plain.toLowerCase());
     const label=member?`<a class="publication-member-link" href="${memberUrl(member)}" aria-label="View ${esc(plain)} in Team">${esc(plain)}</a>`:esc(plain);
     const notes=[];
     if(shared.size>1&&shared.has(plain))notes.push(['*','Co-first author']);
@@ -52,7 +52,9 @@ function paper(p){
 }
 
 function venueGroup(title,venues){
-  return `<div class="facet-subgroup"><em>${title}</em><div class="facet-buttons">${venues.map(([key,label])=>button('venue',key,label,publications.filter(p=>venueKey(p)===key).length)).join('')}</div></div>`;
+  const keys=venues.map(([key])=>key).join(',');
+  const allButton=`<button type="button" data-venue-preset="${keys}" aria-label="All venues in ${title}" aria-pressed="false">ALL</button>`;
+  return `<div class="facet-subgroup"><em>${title}</em><div class="facet-buttons">${allButton}${venues.map(([key,label])=>button('venue',key,label,publications.filter(p=>venueKey(p)===key).length)).join('')}</div></div>`;
 }
 
 export const pubPage=`<main id="main" class="page section-page"><section id="publications" class="publications-section">

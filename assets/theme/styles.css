@@ -5708,7 +5708,8 @@ h1 {
   border-radius: 6px;
 }
 
-.publication-figure img {
+.publication-figure img,
+.publication-figure video {
   display: block;
   width: 100%;
   height: auto;

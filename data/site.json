@@ -94,7 +94,8 @@
       "venue": "arXiv",
       "venueFull": "arXiv:2611.32396",
       "type": "Preprint",
-      "image": "assets/images/publications/prc4d2026-fig1.webp",
+      "image": "assets/images/publications/prc4d2026-poster.webp",
+      "previewVideo": "assets/images/publications/prc4d2026-preview.mp4",
       "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2611.32396"}]
     },
     {
@@ -106,7 +107,7 @@
       "venue": "arXiv",
       "venueFull": "arXiv:2610.33656",
       "type": "Preprint",
-      "image": "assets/images/publications/freeview2026-fig1.webp",
+      "image": "assets/images/publications/freeview2026-preview.png",
       "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2610.33656"}]
     },
     {

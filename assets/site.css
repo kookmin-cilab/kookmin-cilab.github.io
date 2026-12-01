@@ -48,7 +48,8 @@ body.theme-dark .footer-brand-mark img { background: #fff; border-radius: 5px; p
 #publications .publication-meta { gap: 9px; line-height: 1.6; }
 #publications .publication-meta > span > b { font-size: .73rem; }
 #publications .publication-figure { min-height: 180px; padding: 12px; }
-#publications .publication-figure img { max-height: 240px; }
+#publications .publication-figure img,
+#publications .publication-figure video { max-height: 240px; }
 /* Let figures share the full card height, starting alongside the badges. */
 @media(min-width:641px) {
   #publications .publication-card:not(.publication-card-text-only) { grid-template-areas: "title figure" "subtitle figure" "meta figure" "actions figure"; }

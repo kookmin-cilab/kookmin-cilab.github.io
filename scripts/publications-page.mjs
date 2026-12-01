@@ -25,6 +25,14 @@ export function authors(p) {
   }).join(', ');
 }
 
+function publicationFigure(p){
+  if (!p.image) return '';
+  if (p.previewVideo) {
+    return `<div class="publication-figure"><video src="${esc(p.previewVideo)}" poster="${esc(p.image)}" aria-label="${esc(p.title)} preview" autoplay muted loop playsinline controls preload="metadata"></video></div>`;
+  }
+  return `<a class="publication-figure" href="${esc(p.image)}">${image(p.image,p.title)}</a>`;
+}
+
 function paper(p){
   const venue=venueKey(p);
   return `<article id="${p.id}" class="publication-card${p.image?'':' publication-card-text-only'}" data-region="international" data-type="${p.type.toLowerCase()}" data-year="${p.year}" data-venue="${venue}" data-venue-group="${selectedVenues.has(venue)?'selected':'others'}">
@@ -47,7 +55,7 @@ function paper(p){
       </div>
       <div class="publication-actions">${p.links.map(l=>ext(l.url,esc(resourceLabel(l.label)))).join('')}</div>
     </div>
-    ${p.image?`<a class="publication-figure" href="${p.image}">${image(p.image,p.title)}</a>`:''}
+    ${publicationFigure(p)}
   </article>`;
 }
 

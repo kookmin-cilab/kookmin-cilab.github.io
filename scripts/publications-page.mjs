@@ -8,6 +8,10 @@ const selectedVenues=new Set([...conferenceVenues,...journalVenues].map(([key])=
 const button=(group,value,label,count)=>`<button type="button" data-filter-group="${group}" data-filter-value="${esc(value)}">${label}${count!==undefined?` <b>${count}</b>`:''}</button>`;
 const filterBadge=(label,filters,cls='')=>`<a class="pub-badge ${cls}" href="${esc(publicationUrl(filters))}" title="Show publications: ${esc(label)}">${esc(label)}</a>`;
 const resourceLabel=label=>({Publication:'Page',Supplement:'Supp'}[label]||label);
+const years=yearValues(publications);
+const olderYears=years.filter(year=>year<2022);
+const yearButtons=years.filter(year=>year>=2022).map(year=>button('year',year,year,publications.filter(p=>p.year===year).length));
+if(olderYears.length) yearButtons.push(button('year',olderYears.join(','),'Before 2022',publications.filter(p=>p.year<2022).length));
 
 export function authors(p) {
   const names=p.authors.replace(/\*/g,'†').replace(/,?\s+and\s+/g,', ').split(',').map(a=>a.trim()).filter(Boolean);
@@ -76,11 +80,11 @@ export const pubPage=`<main id="main" class="page section-page"><section id="pub
   </div>
   <div class="publication-facets" aria-label="Publication facets">
     <div class="publication-filter-total" aria-live="polite"></div>
-    <div class="facet-row"><span>Publication Year</span><div class="facet-year-tools"><div class="facet-buttons">${yearValues(publications).map(y=>button('year',y,y,publications.filter(p=>p.year===y).length)).join('')}</div></div></div>
+    <div class="facet-row"><span>Publication Year</span><div class="facet-year-tools"><div class="facet-buttons">${yearButtons.join('')}</div></div></div>
     <div class="facet-row"><span>Venue</span><div class="facet-venue-groups">
       ${venueGroup('Selected Conference',conferenceVenues)}
       ${venueGroup('Selected Journal',journalVenues)}
-      <div class="facet-subgroup"><em>Others</em><div class="facet-buttons">${button('venue','others','Others',publications.filter(p=>!selectedVenues.has(venueKey(p))).length)}</div></div>
+      <div class="facet-subgroup"><em>Others</em><div class="facet-buttons">${button('venue','preprint','Preprint',publications.filter(p=>p.type==='Preprint').length)}${button('venue','others','Others',publications.filter(p=>!selectedVenues.has(venueKey(p))).length)}</div></div>
     </div></div>
   </div>
   <div id="publication-results" tabindex="-1">${yearValues(publications).map(y=>`<div class="publication-year" data-publication-year="${y}">${y}</div><div class="publication-list">${publications.filter(p=>p.year===y).map(paper).join('')}</div>`).join('')}

@@ -24,7 +24,13 @@
       function addPublicationBibtexButtons() { publicationCards.forEach((card) => { if (publicationMetaText(card, "Note").toLowerCase().includes("non-archival")) { card.querySelectorAll("[data-bibtex]").forEach((button) => button.remove()); return; } if (card.querySelector("[data-bibtex]")) return; const body = card.querySelector(".publication-body"); if (!body) return; let actions = body.querySelector(".publication-actions"); if (!actions) { actions = document.createElement("div"); actions.className = "publication-actions"; body.appendChild(actions); } const button = document.createElement("button"); button.type = "button"; button.textContent = "Bib"; button.dataset.bibtex = generatePublicationBibtex(card); actions.appendChild(button); }); }
       function attachPublicationBibtexButtons() { document.querySelectorAll("[data-bibtex]").forEach((button) => { if (button.dataset.bibtexReady) return; button.dataset.bibtexReady = "true"; button.addEventListener("click", copyPublicationBibtex); button.addEventListener("mouseenter", showPublicationBibtexPreview); button.addEventListener("mousemove", positionPublicationTooltip); button.addEventListener("mouseleave", hidePublicationBibtexPreview); button.addEventListener("focus", showPublicationBibtexPreview); button.addEventListener("blur", hidePublicationBibtexPreview); }); }
       function exportPublicationBibtexFile(event) { const bibtex = publicationCards.filter((card) => !publicationMetaText(card, "Note").toLowerCase().includes("non-archival")).map((card) => card.querySelector("[data-bibtex]")?.dataset.bibtex || generatePublicationBibtex(card)).join("\n\n"); const blob = new Blob([bibtex + "\n"], { type: "text/x-bibtex;charset=utf-8" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "cilab-publications.bib"; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url); if (event) showPublicationCopyTooltip(event, "Exported!"); }
-      function filterMatches(card, group, value) { if (value === "all") return true; if (Array.isArray(value)) return value.some(item => filterMatches(card, group, item)); if (group === "venue" && value === "others") return card.dataset.venueGroup === "others"; return card.dataset[group] === value; }
+      function filterMatches(card, group, value) {
+        if (value === "all") return true;
+        if (Array.isArray(value)) return value.some(item => filterMatches(card, group, item));
+        if (group === "venue" && value === "preprint") return card.dataset.type === "preprint";
+        if (group === "venue" && value === "others") return card.dataset.venueGroup === "others";
+        return card.dataset[group] === value;
+      }
       function publicationSearchTerms() { return publicationSearchQuery.split("|").map((term) => term.trim()).filter(Boolean); }
       function cardMatchesSearch(card) { const terms = publicationSearchTerms(); return !terms.length || terms.some((term) => card.textContent.toLowerCase().includes(term)); }
       function publicationMatchesWithFilters(card, filters) { const matchesFilters = Object.entries(filters).every(([group, value]) => filterMatches(card, group, value)); return matchesFilters && cardMatchesSearch(card); }
@@ -37,8 +43,9 @@
       function updateFilterButtons() {
         filterButtons.forEach((button) => {
           const current = publicationFilters[button.dataset.filterGroup];
-          const value = button.dataset.filterValue;
-          markFilterButton(button, Array.isArray(current) ? current.includes(value) : current === value);
+          const values = button.dataset.filterValue.split(",");
+          const selected = Array.isArray(current) ? current : [current];
+          markFilterButton(button, values.every(value => selected.includes(value)));
         });
         const selected = selectedFilterValues(publicationFilters.venue);
         venuePresets.forEach((button) => {
@@ -46,16 +53,30 @@
           markFilterButton(button, keys.length === selected.length && keys.every(key => selected.includes(key)));
         });
       }
-      function updateFacetCounts() { filterButtons.forEach((button) => { const count = button.querySelector("b"); if (!count) return; const group = button.dataset.filterGroup; const value = button.dataset.filterValue; const nextFilters = { ...publicationFilters, [group]: value }; const visible = publicationCards.filter((card) => publicationMatchesWithFilters(card, nextFilters)).length; const total = publicationCards.filter((card) => filterMatches(card, group, value) && cardMatchesSearch(card)).length; count.innerHTML = `<span class="facet-count-current">${visible}</span><span class="facet-count-total">/${total}</span>`; }); }
+      function updateFacetCounts() {
+        filterButtons.forEach(button => {
+          const count = button.querySelector("b");
+          if (!count) return;
+          const group = button.dataset.filterGroup;
+          const values = button.dataset.filterValue.split(",");
+          const nextFilters = { ...publicationFilters, [group]: values };
+          const visible = publicationCards.filter(card => publicationMatchesWithFilters(card, nextFilters)).length;
+          const total = publicationCards.filter(card => filterMatches(card, group, values) && cardMatchesSearch(card)).length;
+          count.innerHTML = `<span class="facet-count-current">${visible}</span><span class="facet-count-total">/${total}</span>`;
+        });
+      }
       function setPublicationFilters(nextFilters) { Object.entries(nextFilters).forEach(([group, value]) => { publicationFilters[group] = Array.isArray(value) ? [...value] : value; }); publicationSearchQuery = ""; applyPublicationFilters(); syncYearRangeControls(); updatePublicationQuery(); }
       function applyPublicationFilters() { let visible = 0; publicationCards.forEach((card) => { const matches = publicationMatches(card); card.classList.toggle("is-hidden", !matches); if (matches) visible += 1; }); if (publicationCount) publicationCount.textContent = visible + " of " + publicationCards.length + " entries"; if (publicationFilterTotal) publicationFilterTotal.textContent = "Filtered results: " + visible + " of " + publicationCards.length + " publications"; updatePublicationYears(); updateFilterButtons(); updateFacetCounts(); const empty=document.querySelector("#publication-empty"); if(empty)empty.hidden=visible>0; }
       function serializePublicationFilter(value) { return Array.isArray(value) ? value.join(",") : value; }
       function updatePublicationQuery() { const params = new URLSearchParams(); if (publicationFilters.region !== "international") params.set("region", publicationFilters.region); const defaultTypes = ["conference", "journal", "preprint"]; const currentTypes = Array.isArray(publicationFilters.type) ? publicationFilters.type : publicationFilters.type === "all" ? ["all"] : [publicationFilters.type]; if (publicationFilters.type === "all" || currentTypes.length !== defaultTypes.length || currentTypes.some((value) => !defaultTypes.includes(value))) params.set("type", serializePublicationFilter(publicationFilters.type)); if (publicationFilters.year !== "all") params.set("year", serializePublicationFilter(publicationFilters.year)); if (publicationFilters.venue !== "all") params.set("venue", serializePublicationFilter(publicationFilters.venue)); if (publicationSearchQuery) params.set("q", publicationSearchQuery); const query = params.toString(); const nextUrl = `${window.location.pathname}${query ? "?" + query : ""}${window.location.hash}`; window.history.replaceState(null, "", nextUrl); }
-      function availableValues(group) { return new Set(["all", ...filterButtons.filter((button) => button.dataset.filterGroup === group).map((button) => button.dataset.filterValue), ...publicationCards.map(card => card.dataset[group]).filter(Boolean)]); }
+      function availableValues(group) { return new Set(["all", ...filterButtons.filter((button) => button.dataset.filterGroup === group).flatMap((button) => button.dataset.filterValue.split(",")), ...publicationCards.map(card => card.dataset[group]).filter(Boolean)]); }
       function selectedFilterValues(value) { if (value === "all") return []; return Array.isArray(value) ? value : [value]; }
       function valuesForVenue(venueFilter, group) { const venues = selectedFilterValues(venueFilter); return new Set(publicationCards.filter((card) => filterMatches(card, "venue", venues)).map((card) => card.dataset[group]).filter(Boolean)); }
       function syncFiltersToVenue({resetYear = true} = {}) {
         if (publicationFilters.venue === "all") return;
+        const venues = selectedFilterValues(publicationFilters.venue);
+        if (venues.length === 1 && venues[0] === "preprint" && publicationFilters.region !== "domestic"
+            && (publicationFilters.type === "all" || publicationFilters.type.includes("preprint"))) return;
         const regions = valuesForVenue(publicationFilters.venue, "region");
         publicationFilters.region = regions.size === 1 ? Array.from(regions)[0] : "all";
         const types = valuesForVenue(publicationFilters.venue, "type");
@@ -114,14 +135,32 @@
         syncYearRangeComboboxes();
       }
       function syncYearRangeControls() { if (!yearRangeSelects.length) return; const selected = selectedFilterValues(publicationFilters.year).map(Number).filter(Boolean).sort((a, b) => a - b); const fromSelect = document.querySelector('[data-year-range="from"]'); const toSelect = document.querySelector('[data-year-range="to"]'); if (!fromSelect || !toSelect) return; if (!selected.length) { fromSelect.value = "all"; toSelect.value = "all"; syncYearRangeComboboxes(); return; } const years = availableYearValues(); const min = selected[0]; const max = selected[selected.length - 1]; const expected = years.filter((year) => year >= min && year <= max); const isRange = expected.length === selected.length && expected.every((year, index) => year === selected[index]); fromSelect.value = isRange ? String(min) : "all"; toSelect.value = isRange ? String(max) : "all"; syncYearRangeComboboxes(); }
-      function togglePublicationMultiFilter(group, value) { if (value === "all") { publicationFilters[group] = "all"; return; } const selected = selectedFilterValues(publicationFilters[group]); const index = selected.indexOf(value); if (index >= 0) selected.splice(index, 1); else selected.push(value); publicationFilters[group] = selected.length ? selected : "all"; }
+      function togglePublicationMultiFilter(group, value) {
+        if (value === "all") { publicationFilters[group] = "all"; return; }
+        const selected = new Set(selectedFilterValues(publicationFilters[group]));
+        const values = value.split(",");
+        const remove = values.every(item => selected.has(item));
+        for (const item of values) {
+          if (remove) selected.delete(item);
+          else selected.add(item);
+        }
+        publicationFilters[group] = selected.size ? Array.from(selected) : "all";
+      }
       venuePresets.forEach(button => button.addEventListener("click", () => {
         publicationFilters.venue = button.dataset.venuePreset.split(",");
         syncFiltersToVenue({resetYear: false});
         applyPublicationFilters();
         updatePublicationQuery();
       }));
-      filterButtons.forEach((button) => { button.addEventListener("click", () => { const group = button.dataset.filterGroup; const value = button.dataset.filterValue; if (group === "type" || group === "year" || group === "venue") togglePublicationMultiFilter(group, value); else publicationFilters[group] = value; if (group === "venue") syncFiltersToVenue(); applyPublicationFilters(); syncYearRangeControls(); updatePublicationQuery(); }); });
+      filterButtons.forEach(button => button.addEventListener("click", () => {
+        const {filterGroup: group, filterValue: value} = button.dataset;
+        if (group === "region") publicationFilters[group] = value;
+        else togglePublicationMultiFilter(group, value);
+        if (group === "venue") syncFiltersToVenue({resetYear: value !== "preprint"});
+        applyPublicationFilters();
+        syncYearRangeControls();
+        updatePublicationQuery();
+      }));
       yearRangeSelects.forEach((select) => { select.addEventListener("change", () => { publicationFilters.year = yearRangeSelection(); applyPublicationFilters(); syncYearRangeControls(); updatePublicationQuery(); }); });
       addPublicationBibtexButtons(); attachPublicationBibtexButtons();
       document.querySelectorAll("[data-filter-preset]").forEach((button) => { button.addEventListener("click", () => { const preset = button.dataset.filterPreset; button.classList.add("is-pressed"); window.setTimeout(() => button.classList.remove("is-pressed"), 180); setPublicationFilters(preset === "all" ? { region: "all", type: "all", year: "all", venue: "all" } : defaultPublicationFilters); }); });

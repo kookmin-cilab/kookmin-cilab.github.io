@@ -86,6 +86,17 @@
       "links": []
     },
     {
+      "id": "paper-31",
+      "title": "CtrlCIR: Condition-Controlled Composed Image Retrieval",
+      "year": 2026,
+      "authors": "Junyeong Jang, Chaeyoung Shin, Sangho Byeon, Seongwon Lee*",
+      "venue": "arXiv",
+      "venueFull": "arXiv:2612.03302",
+      "type": "Preprint",
+      "image": "assets/images/publications/jang2026ctrlcir.webp",
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.03302"}]
+    },
+    {
       "id": "paper-29",
       "title": "PRC4D: Physical Relation-Constrained Persistent 4D Reconstruction",
       "year": 2026,

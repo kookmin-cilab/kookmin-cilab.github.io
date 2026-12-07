@@ -131,7 +131,10 @@
       "type": "Conference",
       "image": "assets/images/publications/jang2026longform.webp",
       "oral": false,
-      "links": []
+      "links": [
+        {"label": "Project", "url": "https://junyeong825.github.io/PACE/"},
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.03217"}
+      ]
     },
     {
       "id": "paper-27",

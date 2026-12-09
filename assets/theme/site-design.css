@@ -1,8 +1,8 @@
 /* Home */
 html:has(> body.home-brand) {
-  scroll-behavior: auto;
   overflow-anchor: none;
 }
+html:not(.home-scroll-ready):has(> body.home-brand) { scroll-behavior: auto; }
 body.home-brand {
   --ink: #142630;
   --text: #43535d;

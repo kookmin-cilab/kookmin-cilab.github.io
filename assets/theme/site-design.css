@@ -43,7 +43,7 @@ body.home-brand .home-page .cilab-intro {
 .home-brand .cilab-intro-actions a:focus-visible { outline: 2px solid #0076b3; outline-offset: 5px; }
 .home-brand .home-page .home-section-heading h2 { font-size: 1.65rem; font-weight: 500; letter-spacing: -.025em; }
 .home-brand .home-page .home-section-heading h2::before { flex-basis: 4px; width: 4px; height: 22px; }
-.home-brand .home-page .home-joining { padding: 16px 0 0; border-top: 1px solid #e3e9ed; }
+.home-brand .home-page .home-joining { margin-block-start: -8px; padding: 16px 0 0; border-top: 1px solid #e3e9ed; }
 .home-brand .home-page .home-joining .home-section-heading { margin-bottom: 10px; }
 .home-brand .home-page .home-join-button { min-height: 35px; padding: 6px 13px; background: #fff; border-color: #c4d4df; color: #0076b3; border-radius: 6px; }
 .home-brand .home-page .home-join-button:hover { background: #edf7fc; }
@@ -66,6 +66,22 @@ body.home-brand .home-page .cilab-intro {
 }
 
 /* Typography */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: optional;
+  src: url('../vendor/figtree/figtree-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: optional;
+  src: url('../vendor/figtree/figtree-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   --cilab-font-sans: 'Figtree', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 }

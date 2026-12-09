@@ -13,7 +13,7 @@ body.home-brand .home-page .cilab-intro {
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: start;
-  padding: 48px 0 36px;
+  padding: 48px 0 0;
   overflow: visible;
 }
 .home-brand .cilab-intro-eyebrow { margin: 0 0 22px; font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #607580; }
@@ -43,7 +43,7 @@ body.home-brand .home-page .cilab-intro {
 .home-brand .cilab-intro-actions a:focus-visible { outline: 2px solid #0076b3; outline-offset: 5px; }
 .home-brand .home-page .home-section-heading h2 { font-size: 1.65rem; font-weight: 500; letter-spacing: -.025em; }
 .home-brand .home-page .home-section-heading h2::before { flex-basis: 4px; width: 4px; height: 22px; }
-.home-brand .home-page .home-joining { padding: 24px 0 0; border-top: 1px solid #e3e9ed; }
+.home-brand .home-page .home-joining { padding: 16px 0 0; border-top: 1px solid #e3e9ed; }
 .home-brand .home-page .home-joining .home-section-heading { margin-bottom: 10px; }
 .home-brand .home-page .home-join-button { min-height: 35px; padding: 6px 13px; background: #fff; border-color: #c4d4df; color: #0076b3; border-radius: 6px; }
 .home-brand .home-page .home-join-button:hover { background: #edf7fc; }
@@ -55,7 +55,7 @@ body.home-brand .home-page .cilab-intro {
   .home-brand .home-page h1.cilab-intro-title { font-size: clamp(2.15rem, 4.5vw, 2.8rem); }
 }
 @media (max-width: 760px) {
-  body.home-brand .home-page .cilab-intro { grid-template-columns: 1fr; gap: 27px; padding: 38px 0 12px; }
+  body.home-brand .home-page .cilab-intro { grid-template-columns: 1fr; gap: 27px; padding-top: 38px; }
   .home-brand .home-page h1.cilab-intro-title { font-size: clamp(2.3rem, 6.5vw, 3.2rem); }
   .home-brand .cilab-intro-eyebrow { margin-bottom: 16px; font-size: .69rem; }
   .home-brand .cilab-intro-content p { font-size: 1rem; line-height: 1.65; }

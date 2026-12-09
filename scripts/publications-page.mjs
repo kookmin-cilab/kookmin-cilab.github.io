@@ -89,9 +89,10 @@ export const pubPage=`<main id="main" class="page section-page"><section id="pub
     <div class="publication-filter-total" aria-live="polite"></div>
     <div class="facet-row"><span>Publication Year</span><div class="facet-year-tools"><div class="facet-buttons">${yearButtons.join('')}</div></div></div>
     <div class="facet-row"><span>Venue</span><div class="facet-venue-groups">
-      <div class="facet-subgroup conference-facet">
-        ${venuePreset(conferenceVenues,'Selected Conference','Selected Conference: show all venues')}
-        <div class="conference-groups">${conferenceGroups.map(({label,venues})=>`<div class="conference-group" role="group" aria-label="${label}"><em>${label}</em><div class="facet-buttons">${venueButtons(venues)}</div></div>`).join('')}</div>
+      <div class="facet-subgroup">
+        <em>Selected Conference</em>
+        <div class="conference-groups">${conferenceGroups.map(({label,venues})=>`
+          <div class="conference-group" role="group" aria-label="${label}"><em>${label}</em><div class="facet-buttons">${venuePreset(venues,'ALL','All venues in '+label)}${venueButtons(venues)}</div></div>`).join('')}</div>
       </div>
       <div class="facet-subgroup"><em>Selected Journal</em><div class="facet-buttons">${venuePreset(journalVenues,'ALL','All venues in Selected Journal')}${venueButtons(journalVenues)}</div></div>
       <div class="facet-subgroup"><em>Others</em><div class="facet-buttons">${button('venue','preprint','Preprint',publications.filter(p=>p.type==='Preprint').length)}${button('venue','others','Others',publications.filter(p=>!selectedVenues.has(venueKey(p))).length)}</div></div>

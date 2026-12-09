@@ -13,9 +13,7 @@ const button=(group,value,label,count)=>`<button type="button" data-filter-group
 const filterBadge=(label,filters,cls='')=>`<a class="pub-badge ${cls}" href="${esc(publicationUrl(filters))}" title="Show publications: ${esc(label)}">${esc(label)}</a>`;
 const resourceLabel=label=>({Publication:'Page',Supplement:'Supp'}[label]||label);
 const years=yearValues(publications);
-const olderYears=years.filter(year=>year<2022);
-const yearButtons=years.filter(year=>year>=2022).map(year=>button('year',year,year,publications.filter(p=>p.year===year).length));
-if(olderYears.length) yearButtons.push(button('year',olderYears.join(','),'Before 2022',publications.filter(p=>p.year<2022).length));
+const yearButtons=years.map(year=>button('year',year,year,publications.filter(p=>p.year===year).length));
 
 export function authors(p) {
   const names=p.authors.replace(/\*/g,'†').replace(/,?\s+and\s+/g,', ').split(',').map(a=>a.trim()).filter(Boolean);

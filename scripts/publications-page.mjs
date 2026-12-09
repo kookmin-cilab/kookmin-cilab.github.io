@@ -2,7 +2,11 @@ import {data,esc,ext,image,yearValues,publicationUrl,memberUrl} from './componen
 
 const {publications}=data;
 const venueKey=p=>p.venue.toLowerCase().replace(/[^a-z0-9]+/g,'-')+(p.type==='Workshop'?'-ws':'');
-const conferenceVenues=[['cvpr','CVPR'],['iccv','ICCV'],['aaai','AAAI'],['icra','ICRA'],['iros','IROS'],['accv','ACCV'],['bmvc','BMVC']];
+const conferenceGroups=[
+  {label:'CV/AI',venues:[['cvpr','CVPR'],['iccv','ICCV'],['aaai','AAAI'],['accv','ACCV'],['bmvc','BMVC']]},
+  {label:'Robotics',venues:[['icra','ICRA'],['iros','IROS']]}
+];
+const conferenceVenues=conferenceGroups.flatMap(group=>group.venues);
 const journalVenues=[['tpami','TPAMI'],['tiv','TIV'],['scientific-reports','Scientific Reports'],['ijcas','IJCAS'],['ieee-access','IEEE ACCESS']];
 const selectedVenues=new Set([...conferenceVenues,...journalVenues].map(([key])=>key));
 const button=(group,value,label,count)=>`<button type="button" data-filter-group="${group}" data-filter-value="${esc(value)}">${label}${count!==undefined?` <b>${count}</b>`:''}</button>`;
@@ -63,10 +67,13 @@ function paper(p){
   </article>`;
 }
 
-function venueGroup(title,venues){
+function venueButtons(venues){
+  return venues.map(([key,label])=>button('venue',key,label,publications.filter(p=>venueKey(p)===key).length)).join('');
+}
+
+function venuePreset(venues,label,description){
   const keys=venues.map(([key])=>key).join(',');
-  const allButton=`<button type="button" data-venue-preset="${keys}" aria-label="All venues in ${title}" aria-pressed="false">ALL</button>`;
-  return `<div class="facet-subgroup"><em>${title}</em><div class="facet-buttons">${allButton}${venues.map(([key,label])=>button('venue',key,label,publications.filter(p=>venueKey(p)===key).length)).join('')}</div></div>`;
+  return `<button type="button" data-venue-preset="${keys}" aria-label="${description}" aria-pressed="false">${label}</button>`;
 }
 
 export const pubPage=`<main id="main" class="page section-page"><section id="publications" class="publications-section">
@@ -82,8 +89,11 @@ export const pubPage=`<main id="main" class="page section-page"><section id="pub
     <div class="publication-filter-total" aria-live="polite"></div>
     <div class="facet-row"><span>Publication Year</span><div class="facet-year-tools"><div class="facet-buttons">${yearButtons.join('')}</div></div></div>
     <div class="facet-row"><span>Venue</span><div class="facet-venue-groups">
-      ${venueGroup('Selected Conference',conferenceVenues)}
-      ${venueGroup('Selected Journal',journalVenues)}
+      <div class="facet-subgroup conference-facet">
+        ${venuePreset(conferenceVenues,'Selected Conference','Selected Conference: show all venues')}
+        <div class="conference-groups">${conferenceGroups.map(({label,venues})=>`<div class="conference-group" role="group" aria-label="${label}"><em>${label}</em><div class="facet-buttons">${venueButtons(venues)}</div></div>`).join('')}</div>
+      </div>
+      <div class="facet-subgroup"><em>Selected Journal</em><div class="facet-buttons">${venuePreset(journalVenues,'ALL','All venues in Selected Journal')}${venueButtons(journalVenues)}</div></div>
       <div class="facet-subgroup"><em>Others</em><div class="facet-buttons">${button('venue','preprint','Preprint',publications.filter(p=>p.type==='Preprint').length)}${button('venue','others','Others',publications.filter(p=>!selectedVenues.has(venueKey(p))).length)}</div></div>
     </div></div>
   </div>

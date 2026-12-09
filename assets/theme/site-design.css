@@ -1,4 +1,8 @@
 /* Home */
+html:has(> body.home-brand) {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}
 body.home-brand {
   --ink: #142630;
   --text: #43535d;

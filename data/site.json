@@ -132,6 +132,9 @@
       "image": "assets/images/publications/jang2026longform.webp",
       "oral": false,
       "links": [
+        {"label": "Publication", "url": "https://openaccess.thecvf.com/content/ACCV2026/html/Jang_Beyond_Single_Sentences_Composed_Image_Retrieval_with_Long-Form_Modification_Texts_ACCV_2026_paper.html"},
+        {"label": "Paper", "url": "https://openaccess.thecvf.com/content/ACCV2026/papers/Jang_Beyond_Single_Sentences_Composed_Image_Retrieval_with_Long-Form_Modification_Texts_ACCV_2026_paper.pdf"},
+        {"label": "Supplement", "url": "https://openaccess.thecvf.com/content/ACCV2026/supplemental/Jang_Beyond_Single_Sentences_ACCV_2026_supplemental.pdf"},
         {"label": "Project", "url": "https://junyeong825.github.io/PACE/"},
         {"label": "arXiv", "url": "https://arxiv.org/abs/2612.03217"}
       ]
